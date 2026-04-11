@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nura by Oma – Natural Skincare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Nura<span>by Oma</span></div>
+    <button id="menu-toggle" class="menu-btn">☰</button>
+    <nav id="mobile-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="cart.html" class="nav-link cart-link">🛒 <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text" data-aos="fade-right">
+      <div class="hero-badge">100% Clean Ingredients</div>
+      <h1>Glow Naturally<br/>with Nura</h1>
+      <p>Pure, gentle, and effective skincare made for your skin's wellness. No harsh chemicals. Just nature and science working together.</p>
+      <div class="hero-btns">
+        <a href="products.html" class="btn">Shop Now</a>
+        <a href="about.html" class="btn small">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-image" data-aos="fade-left">
+      <img src="assets/images/image.jpg" alt="Nura Skincare Product"/>
+      <div class="hero-float-card">
+        <span>🌿</span>
+        <div>
+          <p class="float-title">Natural Formula</p>
+          <p class="float-sub">Botanicals + Science</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar" data-aos="fade-up">
+    <div class="trust-item"><span>🌿</span> Clean Ingredients</div>
+    <div class="trust-item"><span>🇳🇬</span> Made in Nigeria</div>
+    <div class="trust-item"><span>✨</span> Dermatologist Tested</div>
+    <div class="trust-item"><span>📦</span> Fast Delivery</div>
+  </section>
+
+  <section class="why-section" data-aos="fade-up">
+    <h2>Why Choose Nura?</h2>
+    <p class="section-sub">We combine nature and science to deliver clean, minimalist skincare that enhances your skin's natural glow.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌱</div>
+        <h3>Clean Formula</h3>
+        <p>No sulfates, no parabens, no fillers. Only ingredients your skin actually needs.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💧</div>
+        <h3>Deep Hydration</h3>
+        <p>Our formulas penetrate deep to restore moisture and balance your skin barrier.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✨</div>
+        <h3>Visible Glow</h3>
+        <p>See real results in days. Brighter, softer, more even skin — naturally.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤍</div>
+        <h3>Made with Love</h3>
+        <p>Every product is handcrafted in Nigeria with care, intention, and pride.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section" data-aos="fade-up">
+    <h2>Bestsellers</h2>
+    <p class="section-sub">Our most loved products  tried, tested, and adored.</p>
+    <div class="product-grid">
+      <div class="product-card">
+        <a href="products-cleanser.html">
+          <img src="assets/images/CeraVe_Hydrating_Cream_to_Foam_Cleansers_zoom.avif" alt="Gentle Cleanser"/>
+        </a>
+        <div class="product-badge">Bestseller</div>
+        <h3>Gentle Cleanser</h3>
+        <p class="product-desc">Soothing botanicals that remove impurities without stripping your skin.</p>
+        <p class="product-price">₦7,500</p>
+        <div class="product-card-btns">
+          <a href="products-cleanser.html" class="btn small">View</a>
+          <button class="btn add-to-cart" data-name="Gentle Cleanser" data-price="₦7,500">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <a href="products-moisturizer.html">
+          <img src="assets/images/face moisturiser.jpg" alt="Daily Moisturizer"/>
+        </a>
+        <h3>Daily Moisturizer</h3>
+        <p class="product-desc">Lightweight hydration that keeps your skin soft and glowing all day.</p>
+        <p class="product-price">₦8,000</p>
+        <div class="product-card-btns">
+          <a href="products-moisturizer.html" class="btn small">View</a>
+          <button class="btn add-to-cart" data-name="Daily Moisturizer" data-price="₦8,000">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <a href="products-serum.html">
+          <img src="assets/images/s2.webp" alt="Vitamin C Serum"/>
+        </a>
+        <div class="product-badge">Popular</div>
+        <h3>Vitamin C Serum</h3>
+        <p class="product-desc">Brighten and even your skin tone with antioxidant-rich Vitamin C.</p>
+        <p class="product-price">₦9,200</p>
+        <div class="product-card-btns">
+          <a href="products-serum.html" class="btn small">View</a>
+          <button class="btn add-to-cart" data-name="Vitamin C Serum" data-price="₦9,200">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="products.html" class="btn">View All Products</a>
+    </div>
+  </section>
+
+  <section class="testimonials" data-aos="fade-up">
+    <h2>What Our Customers Say</h2>
+    <p class="section-sub">Real women. Real results. Real glow.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"My skin has never looked this good. The Glow Serum changed everything for me."</p>
+        <span> Amaka, Lagos</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"I love that it's made in Nigeria and actually works. Finally a brand that gets us."</p>
+        <span> Fatima, Abuja</span>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Clean ingredients, beautiful packaging, and my skin is glowing. 10/10."</p>
+        <span> Chisom, Port Harcourt</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner" data-aos="fade-up">
+    <h2>Ready to Glow?</h2>
+    <p>Join thousands of women who trust Nura for their skin.</p>
+    <a href="products.html" class="btn">Shop the Collection</a>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Nura<span>by Oma</span></div>
+        <p>Clean skincare made with love in Nigeria 🌿</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Get in Touch</h4>
+        <p>nurabyoma@gmail.com</p>
+        <p>Lagos, Nigeria</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nura by Oma. All rights reserved.</p>
+      <p>Made with 💛 in Nigeria</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden">✓ Added to cart</div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 600, once: true });
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => nav.classList.toggle('show'));
+    let cart = JSON.parse(localStorage.getItem('nuraCart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cart.push({ name: btn.dataset.name, price: btn.dataset.price });
+        localStorage.setItem('nuraCart', JSON.stringify(cart));
+        document.getElementById('cart-count').textContent = cart.length;
+        const toast = document.getElementById('toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      });
+    });
+  </script>
+
+</body>
+</html>

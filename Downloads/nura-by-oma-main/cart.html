@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - Nura by Oma</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Nura<span>by Oma</span></div>
+    <button id="menu-toggle" class="menu-btn">☰</button>
+    <nav id="mobile-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="cart.html" class="nav-link cart-link">🛒 <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main class="cart-page" data-aos="fade-up">
+
+    <div class="page-header">
+      <h1 class="page-title">Your Cart</h1>
+    </div>
+
+    <div id="cart-empty" class="cart-empty hidden">
+      <div class="empty-icon">🧺</div>
+      <p>Your cart is empty</p>
+      <a href="products.html" class="btn" style="margin-top: 1rem;">Shop Now</a>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div id="cart-summary" class="cart-summary hidden">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-amount">₦<span id="total-price">0</span></span>
+      </div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn small">Clear Cart</button>
+        <a href="checkout.html" class="btn">Proceed to Checkout →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Nura<span>by Oma</span></div>
+        <p>Clean skincare made with love in Nigeria 🌿</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Get in Touch</h4>
+        <p>nurabyoma@gmail.com</p>
+        <p>Lagos, Nigeria</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nura by Oma. All rights reserved.</p>
+      <p>Made with 💛 in Nigeria</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 600, once: true });
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => nav.classList.toggle('show'));
+
+    let cart = JSON.parse(localStorage.getItem('nuraCart')) || [];
+
+    function updateCartCount() {
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function displayCartItems() {
+      const cartContainer = document.getElementById('cart-items');
+      const totalPriceEl = document.getElementById('total-price');
+      const cartSummary = document.getElementById('cart-summary');
+      const cartEmpty = document.getElementById('cart-empty');
+      cartContainer.innerHTML = '';
+      let total = 0;
+      if (cart.length === 0) {
+        cartEmpty.classList.remove('hidden');
+        cartSummary.classList.add('hidden');
+        return;
+      }
+      cartEmpty.classList.add('hidden');
+      cartSummary.classList.remove('hidden');
+      cart.forEach((item, index) => {
+        const price = parseInt(item.price.replace(/[^\d]/g, ''));
+        total += price;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-price">${item.price}</span>
+          </div>
+          <button onclick="removeItem(${index})" class="remove-btn">Remove</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+      totalPriceEl.textContent = total.toLocaleString();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('nuraCart', JSON.stringify(cart));
+      updateCartCount();
+      displayCartItems();
+    }
+
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      localStorage.removeItem('nuraCart');
+      cart = [];
+      updateCartCount();
+      displayCartItems();
+    });
+
+    updateCartCount();
+    displayCartItems();
+  </script>
+
+</body>
+</html>

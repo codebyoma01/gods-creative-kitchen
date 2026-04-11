@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Nura by Oma</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Nura<span>by Oma</span></div>
+    <button id="menu-toggle" class="menu-btn">☰</button>
+    <nav id="mobile-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="cart.html" class="nav-link cart-link">🛒 <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-header" data-aos="fade-up">
+      <h1 class="page-title">Our Story</h1>
+      <p class="section-sub">Born in Nigeria. Made for every woman who deserves to glow.</p>
+    </div>
+
+    <section class="about-story" data-aos="fade-up">
+      <div class="about-story-img">
+        <img src="assets/images/image.jpg" alt="Nura by Oma"/>
+      </div>
+      <div class="about-story-text">
+        <div class="about-badge">Our Beginning</div>
+        <h2>From a Kitchen Table to Your Skincare Shelf</h2>
+        <p>Nura by Oma was created to redefine skincare for modern women. We believe your skin deserves clean, gentle ingredients that work in harmony with nature and science.</p>
+        <p>Every product is crafted with love, carefully selected botanicals, and minimal formulas  no harsh chemicals, no unnecessary fillers.</p>
+        <p>Our mission is simple: to help you glow confidently with skincare that actually works for you.</p>
+        <a href="products.html" class="btn" style="margin-top: 1rem;">Shop the Collection</a>
+      </div>
+    </section>
+
+    <section class="about-values" data-aos="fade-up">
+      <h2 style="text-align:center; font-family:'Playfair Display',serif; color:#2c1810; margin-bottom:0.5rem;">What We Stand For</h2>
+      <p class="section-sub" style="text-align:center; margin-bottom:2rem;">Our values are baked into every product we make.</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <h3>Clean Ingredients</h3>
+          <p>No harsh chemicals. Only what your skin truly needs to thrive.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔬</div>
+          <h3>Science Backed</h3>
+          <p>Every formula is tested and grounded in dermatological research.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤍</div>
+          <h3>Made with Love</h3>
+          <p>Crafted carefully in Nigeria with pride, intention, and heart.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✨</div>
+          <h3>Real Results</h3>
+          <p>Skincare that delivers visible, lasting change  not just promises.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" data-aos="fade-up">
+      <h2>Ready to Start Your Glow Journey?</h2>
+      <p>Join thousands of women who trust Nura for their skin.</p>
+      <a href="products.html" class="btn">Shop Now</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Nura<span>by Oma</span></div>
+        <p>Clean skincare made with love in Nigeria 🌿</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Get in Touch</h4>
+        <p>nurabyoma@gmail.com</p>
+        <p>Lagos, Nigeria</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nura by Oma. All rights reserved.</p>
+      <p>Made with 💛 in Nigeria</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 600, once: true });
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => nav.classList.toggle('show'));
+    const cart = JSON.parse(localStorage.getItem('nuraCart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+  </script>
+
+</body>
+</html>
