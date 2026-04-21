@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>God's Creative Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B2A4A; --navy-light: #243660;
+    --orange: #D4631A; --orange-light: #E8894A;
+    --cream: #FDF8F3; --white: #ffffff;
+    --gray: #6B7280; --border: #E5E7EB;
+    --shadow: 0 4px 24px rgba(27,42,74,0.10);
+    --shadow-lg: 0 12px 48px rgba(27,42,74,0.16);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; display: block; }
+  .nav-logo-icon {
+    width: 42px; height: 42px; background: var(--orange); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 900; font-size: 22px; color: white;
+    overflow: hidden;
+  }
+  /* LOGO GLOW BASE */
+.nav-logo-icon {
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* SOFT GLOW LAYER */
+.nav-logo-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,99,26,0.6) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: -1;
+}
+
+/* HOVER EFFECT */
+.nav-logo:hover .nav-logo-icon {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 8px 30px rgba(212,99,26,0.6);
+}
+
+/* ACTIVATE GLOW */
+.nav-logo:hover .nav-logo-icon::after {
+  opacity: 1;
+  transform: scale(1.4);
+}
+  .nav-logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: white; line-height: 1.2; }
+  .nav-logo-text span { color: var(--orange-light); font-size: 12px; font-family: 'DM Sans', sans-serif; font-weight: 400; display: block; letter-spacing: 2px; }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; transition: all 0.2s; }
+  .nav-links a:hover { color: white; background: rgba(255,255,255,0.1); }
+  .nav-links .btn-nav { background: var(--orange); color: white; padding: 8px 20px; border-radius: 8px; }
+  .nav-links .btn-nav:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 5% 60px;
+    position: relative; overflow: hidden; gap: 60px;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,99,26,0.15) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-content { max-width: 600px; position: relative; z-index: 1; }
+  .hero-image-col { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+  .hero-img-frame {
+    width: 100%; max-width: 460px; aspect-ratio: 4/5;
+    border-radius: 24px; overflow: hidden; position: relative;
+    border: 3px solid rgba(212,99,26,0.3);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img-frame .img-ph {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--navy-light) 0%, #0d1a30 100%);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: rgba(255,255,255,0.35); font-size: 13px; text-align: center; padding: 24px;
+  }
+  .hero-img-frame .img-ph .ph-icon { font-size: 40px; opacity: 0.4; }
+  .hero-img-tag {
+    position: absolute; bottom: 24px; left: 24px; background: var(--orange);
+    color: white; border-radius: 10px; padding: 10px 16px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 4px 20px rgba(212,99,26,0.5);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,99,26,0.2); border: 1px solid rgba(212,99,26,0.4);
+    color: var(--orange-light); padding: 6px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px; margin-bottom: 28px;
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4.5vw, 62px); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 24px; }
+  .hero h1 em { color: var(--orange-light); font-style: normal; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 480px; margin-bottom: 40px; line-height: 1.7; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--orange); color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: all 0.2s; display: inline-block; border: none; cursor: pointer; }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: white; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 500; border: 1.5px solid rgba(255,255,255,0.3); transition: all 0.2s; display: inline-block; cursor: pointer; }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--orange-light); }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* SECTION COMMON */
+  section { padding: 80px 5%; }
+  .section-tag { display: inline-block; color: var(--orange); font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 700; color: var(--navy); margin-bottom: 16px; line-height: 1.2; }
+  .section-sub { font-size: 17px; color: var(--gray); max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* Generic image placeholder */
+  .img-ph { display: none; width: 100%; height: 100%; background: #e8e0d5; flex-direction: column; align-items: center; justify-content: center; color: #bbb; font-size: 13px; gap: 8px; text-align: center; padding: 16px; }
+  .img-ph span { font-size: 28px; opacity: 0.45; }
+
+  /* MENU */
+  #menu { background: white; }
+  .day-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .day-tab { padding: 8px 20px; border-radius: 8px; border: 1.5px solid var(--border); background: white; color: var(--gray); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .day-tab:hover { border-color: var(--orange); color: var(--orange); }
+  .day-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .menu-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .menu-grid.active { display: grid; }
+
+  /* Menu card with photo */
+  .menu-card { background: var(--cream); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: all 0.25s; display: flex; flex-direction: column; }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .menu-card-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: var(--navy); position: relative; }
+  .menu-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .menu-card:hover .menu-card-img img { transform: scale(1.06); }
+  .menu-card-img .card-fallback { width: 100%; height: 100%; display: none; align-items: center; justify-content: center; font-size: 48px; background: var(--navy); }
+  .menu-card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .menu-card h3 { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .menu-card p { font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .menu-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--orange); margin-top: auto; padding-top: 16px; }
+  .menu-price small { font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--gray); font-weight: 400; }
+  .order-btn { margin-top: 16px; width: 100%; background: var(--navy); color: white; border: none; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .order-btn:hover { background: var(--navy-light); }
+  .saturday-card { background: var(--navy); border-radius: 16px; padding: 40px; text-align: center; color: white; }
+  .saturday-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; margin: 16px 0 12px; }
+  .saturday-card p { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; }
+
+  /* ABOUT */
+  #about { background: var(--cream); }
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-main-img { width: 100%; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .about-main-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-accent-img { position: absolute; bottom: -28px; right: -28px; width: 175px; height: 175px; border-radius: 16px; overflow: hidden; border: 4px solid white; box-shadow: var(--shadow-lg); }
+  .about-accent-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-text p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 20px; }
+  .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .about-highlight { background: white; border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+  .about-highlight strong { font-size: 22px; color: var(--orange); font-family: 'Playfair Display', serif; display: block; }
+  .about-highlight span { font-size: 13px; color: var(--gray); }
+
+  /* ORDER */
+  #order { background: white; }
+  .order-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .order-info-img { width: 100%; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; margin-bottom: 28px; box-shadow: var(--shadow); }
+  .order-info-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .order-info h2 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .order-info p { font-size: 16px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+  .info-list { display: flex; flex-direction: column; gap: 16px; }
+  .info-item { display: flex; align-items: flex-start; gap: 14px; background: var(--cream); border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+  .info-dot { width: 10px; height: 10px; min-width: 10px; border-radius: 50%; background: var(--orange); margin-top: 6px; }
+  .info-item strong { font-size: 15px; font-weight: 600; color: var(--navy); display: block; }
+  .info-item span { font-size: 13px; color: var(--gray); }
+  .order-form { background: var(--cream); border-radius: 20px; padding: 36px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .order-form h3 { font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 24px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--navy); background: white; transition: border-color 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit { width: 100%; padding: 14px; background: var(--orange); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; margin-top: 8px; }
+  .form-submit:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  /* RESERVATION */
+  #reservation { background: var(--navy); }
+  #reservation .section-title { color: white; }
+  #reservation .section-sub { color: rgba(255,255,255,0.6); }
+  #reservation .section-tag { color: var(--orange-light); }
+  .res-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .res-img-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+  .res-img-strip-item { aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+  .res-img-strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .res-img-strip-item .img-ph { background: #1e3060; color: rgba(255,255,255,0.3); }
+  .res-features { display: flex; flex-direction: column; gap: 24px; }
+  .res-feature { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .res-icon { width: 44px; height: 44px; min-width: 44px; background: var(--orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .res-feature h4 { font-size: 15px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .res-feature p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .res-form { background: white; border-radius: 20px; padding: 36px; box-shadow: var(--shadow-lg); }
+  .res-form h3 { font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 24px; }
+  .success-msg { display: none; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 10px; padding: 16px; text-align: center; color: #065F46; font-size: 14px; font-weight: 500; margin-top: 16px; }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-hero-img { width: 100%; aspect-ratio: 21/7; border-radius: 16px; overflow: hidden; margin-bottom: 48px; box-shadow: var(--shadow); }
+  .contact-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+  .contact-card { display: flex; align-items: center; gap: 18px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: var(--navy); transition: all 0.2s; }
+  .contact-card:hover { border-color: var(--orange); transform: translateX(4px); }
+  .contact-icon { width: 50px; height: 50px; min-width: 50px; background: var(--navy); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .contact-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+  .contact-card p { font-size: 15px; color: var(--gray); }
+  .contact-form-wrap { background: white; border-radius: 20px; padding: 36px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .contact-form-wrap h3 { font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 24px; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 48px 5% 80px; text-align: center; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: white; margin-bottom: 8px; }
+  footer p { font-size: 14px; margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; }
+  .footer-links a:hover { color: var(--orange-light); }
+  footer hr { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+  footer small { font-size: 12px; }
+  .toast { position: fixed; bottom: 80px; right: 32px; z-index: 999; background: var(--navy); color: white; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); transform: translateY(80px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .time-banner { background: var(--orange); color: white; text-align: center; padding: 10px; font-size: 14px; font-weight: 500; position: fixed; bottom: 0; left: 0; right: 0; z-index: 99; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image-col { display: none; }
+    .about-layout { grid-template-columns: 1fr; }
+    .about-accent-img { display: none; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links a:not(.btn-nav) { display: none; }
+    .hero { padding: 100px 4% 60px; }
+    .hero-stats { gap: 24px; }
+    section { padding: 60px 4%; }
+    .order-layout, .res-layout, .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .res-img-strip { grid-template-columns: 1fr; }
+    .about-highlights { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="images/logo.png" alt="God's Creative Kitchen Logo">
+      </div>
+  
+      <div class="nav-logo-text">
+        God's Creative Kitchen
+        <span>HOMEMADE · DELICIOUS</span>
+      </div>
+    </a>
+  
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#order">Order</a>
+      <a href="#reservation">Reserve</a>
+      <a href="#contact">Contact</a>
+      <a href="#order" class="btn-nav">Order Now</a>
+    </div>
+  </nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🍲 Homemade. Delicious. Made with Love.</div>
+    <h1>Food That Feels Like <em>Home</em></h1>
+    <p>Authentic Nigerian meals crafted with fresh ingredients and served with love. Order your favourite dish or book your reservation today.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Browse Our Menu</a>
+      <a href="#order" class="btn-outline">Place an Order</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Dishes per week</div></div>
+      <div class="stat"><div class="stat-num">₦8K</div><div class="stat-label">Per serving</div></div>
+      <div class="stat"><div class="stat-num">5 Days</div><div class="stat-label">Weekly service</div></div>
+    </div>
+  </div>
+  <div class="hero-image-col">
+    <div class="hero-img-frame">
+      <img src="images/HERO_PHOTO.jpg" alt="God's Creative Kitchen signature dish"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-ph">
+        <div class="ph-icon">📷</div>
+        <div>Replace <strong>YOUR_HERO_PHOTO.jpg</strong></div>
+      </div>
+      <div class="hero-img-tag">🍲 Made Fresh Daily</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-tag">Weekly Menu</div>
+  <h2 class="section-title">What's Cooking This Week</h2>
+  <p class="section-sub">Fresh, homemade Nigerian dishes every day. Orders close by 8:00 PM daily.</p>
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay('monday',this)">Monday</button>
+    <button class="day-tab" onclick="showDay('tuesday',this)">Tuesday</button>
+    <button class="day-tab" onclick="showDay('wednesday',this)">Wednesday</button>
+    <button class="day-tab" onclick="showDay('thursday',this)">Thursday</button>
+    <button class="day-tab" onclick="showDay('friday',this)">Friday</button>
+    <button class="day-tab" onclick="showDay('saturday',this)">Saturday</button>
+  </div>
+
+  <!-- MONDAY -->
+  <div id="monday" class="menu-grid active">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/JOLLOF_RICE_PHOTO.jpg" alt="Jollof Rice with Chicken" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍚</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Jollof Rice with Chicken</h3><p>Party-style smoky jollof rice with succulent chicken</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Jollof Rice with Chicken')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/SEAFOOD_OKRA_PHOTO.jpg" alt="Seafood Okra" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🦐</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Seafood Okra</h3><p>Rich okra soup loaded with fresh seafood</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Seafood Okra')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/BANGA_SOUP_PHOTO.jpg" alt="Banga Soup with Goat Meat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍖</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Banga Soup with Goat Meat</h3><p>Delta-style palm nut soup with tender goat meat</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Banga Soup with Goat Meat')">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+  <div id="tuesday" class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/YAM_EGG_SAUCE_PHOTO.jpg" alt="Boiled Yam & Egg Sauce" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🥚</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Boiled Yam & Egg Sauce</h3><p>Perfectly boiled yam served with rich egg sauce</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Boiled Yam & Egg Sauce')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/OHA_SOUP_PHOTO.jpg" alt="Oha Soup with Garri" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🥣</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Oha Soup with Garri</h3><p>Aromatic oha soup served with eba (garri)</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Oha Soup with Garri')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/WHITE_RICE_SAUCE_PHOTO.jpg.jpeg" alt="White Rice & Sauce" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍚</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>White Rice & Sauce</h3><p>Fluffy white rice with a rich tomato stew</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('White Rice & Sauce')">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div id="wednesday" class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/PORRIDGE_PLANTAIN_PHOTO.jpg" alt="Porridge Plantain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🌿</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Porridge Plantain</h3><p>Creamy plantain porridge — comforting & hearty</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Porridge Plantain')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/FRIED_RICE_PHOTO.jpg" alt="Fried Rice with Chicken" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍗</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Fried Rice with Chicken</h3><p>Colourful fried rice with seasoned chicken</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Fried Rice with Chicken')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/AFANG_SOUP_PHOTO.jpg" alt="Afang Soup with Garri" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🥬</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Afang Soup with Garri</h3><p>Traditional Efik afang soup with eba</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Afang Soup with Garri')">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+  <div id="thursday" class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/JOLLOF_SPAGHETTI_PHOTO.jpg" alt="Jollof Spaghetti" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍝</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Jollof Spaghetti</h3><p>Nigerian-style jollof pasta, full of flavour</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Jollof Spaghetti')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/NATIVE_RICE_PHOTO.jpg" alt="Native Rice with Bonga Fish" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🐟</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Native Rice with Bonga Fish</h3><p>Traditional native rice cooked with bonga fish</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Native Rice with Bonga Fish')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/BITTERLEAF_SOUP_PHOTO.jpg" alt="Bitterleaf Soup" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍃</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Bitterleaf Soup</h3><p>Classic Igbo bitterleaf soup with assorted meat</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Bitterleaf Soup')">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div id="friday" class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/EGUSI_SOUP_PHOTO.jpg" alt="Egusi Soup with Garri" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🫘</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>Egusi Soup with Garri</h3><p>Delicious melon seed soup with eba</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('Egusi Soup with Garri')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/WHITE_RICE_STEW_PHOTO.jpg" alt="White Rice and Stew" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍚</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>White Rice and Stew</h3><p>Classic white rice served with rich tomato stew</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('White Rice and Stew')">Add to Order</button>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="images/WHITE_SOUP_PHOTO.jpg" alt="White Soup" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="card-fallback">🍲</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>White Soup</h3><p>Igbo white soup (Ofe Onugbu) with assorted meat</p>
+        <div class="menu-price">₦8,000 <small>/ serving</small></div>
+        <button class="order-btn" onclick="prefillOrder('White Soup')">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div id="saturday" class="menu-grid" style="display:none">
+    <div class="saturday-card">
+      <div style="font-size:48px">🗓️</div>
+      <h3>Saturday Orders</h3>
+      <p>All Saturday orders <strong style="color:var(--orange-light)">must be placed by Friday</strong> to enable better service and preparation. Call or WhatsApp us to place your Saturday order in advance.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:24px">Contact Us to Order</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-layout">
+    <div class="about-img-wrap">
+      <div class="about-main-img">
+        <img src="images/KITCHEN_PHOTO.jpg" alt="God's Creative Kitchen"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="img-ph"><span>📷</span>YOUR_KITCHEN_PHOTO.jpg</div>
+      </div>
+      <div class="about-accent-img">
+        <img src="images/FOOD_CLOSEUP_PHOTO.jpg" alt="Fresh ingredients"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="img-ph" style="font-size:11px;"><span>📷</span>YOUR_FOOD_CLOSEUP_PHOTO.jpg</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Crafted with Love, Served with Pride</h2>
+      <p>God's Creative Kitchen was born from a passion for authentic Nigerian flavours. Every meal is prepared fresh daily using carefully selected ingredients — no shortcuts, no compromise.</p>
+      <p>From smoky party jollof to soul-warming egusi soup, our food carries the warmth of home in every bite. We cook for our community because great food brings people together.</p>
+      <div class="about-highlights">
+        <div class="about-highlight"><strong>100%</strong><span>Fresh ingredients daily</span></div>
+        <div class="about-highlight"><strong>12+</strong><span>Dishes every week</span></div>
+        <div class="about-highlight"><strong>5</strong><span>Days of service</span></div>
+        <div class="about-highlight"><strong>₦8K</strong><span>Flat price per serving</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div class="order-layout">
+    <div class="order-info">
+      <div class="section-tag">Place an Order</div>
+      <h2>Ready to Eat? Let's Get Started</h2>
+      <div class="order-info-img">
+        <img src="images/ORDER_SECTION_PHOTO.jpg" alt="Freshly prepared meal"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="img-ph"><span>📷</span>YOUR_ORDER_SECTION_PHOTO.jpg</div>
+      </div>
+      <p>Fill in your details and we'll confirm your order. Orders close at 8:00 PM daily  so don't wait too long!</p>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot"></div><div><strong>Order Cutoff Time</strong><span>All orders must be placed before 8:00 PM daily</span></div></div>
+        <div class="info-item"><div class="info-dot"></div><div><strong>Saturday Orders</strong><span>Must be placed on Friday for Saturday delivery</span></div></div>
+        <div class="info-item"><div class="info-dot"></div><div><strong>Need Help Ordering?</strong><span>Call 08065084101 or WhatsApp 08063019942</span></div></div>
+      </div>
+    </div>
+    <div class="order-form">
+      <h3>🛒 Your Order Details</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="order-name" placeholder="Your full name"/></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="order-phone" placeholder="08XXXXXXXXX"/></div>
+      </div>
+      <div class="form-group">
+        <label>Dish / Meal *</label>
+        <select id="order-dish">
+          <option value="">-- Select a dish --</option>
+          <optgroup label="Monday"><option>Jollof Rice with Chicken</option><option>Seafood Okra</option><option>Banga Soup with Goat Meat</option></optgroup>
+          <optgroup label="Tuesday"><option>Boiled Yam &amp; Egg Sauce</option><option>Oha Soup with Garri</option><option>White Rice &amp; Sauce</option></optgroup>
+          <optgroup label="Wednesday"><option>Porridge Plantain</option><option>Fried Rice with Chicken</option><option>Afang Soup with Garri</option></optgroup>
+          <optgroup label="Thursday"><option>Jollof Spaghetti</option><option>Native Rice with Bonga Fish</option><option>Bitterleaf Soup</option></optgroup>
+          <optgroup label="Friday"><option>Egusi Soup with Garri</option><option>White Rice and Stew</option><option>White Soup</option></optgroup>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity</label><input type="number" id="order-qty" value="1" min="1" max="20"/></div>
+        <div class="form-group"><label>Delivery Date</label><input type="date" id="order-date"/></div>
+      </div>
+      <div class="form-group"><label>Delivery Address</label><input type="text" id="order-address" placeholder="Your delivery address"/></div>
+      <div class="form-group"><label>Special Instructions (optional)</label><textarea id="order-notes" placeholder="Any dietary needs or special requests?"></textarea></div>
+      <button class="form-submit" onclick="submitOrder()">🍽️ Place My Order</button>
+    </div>
+  </div>
+</section>
+
+<section id="reservation">
+  <div class="res-layout">
+    <div>
+      <div class="section-tag">Book a Table</div>
+      <h2 class="section-title" style="color:white">Reserve Your Spot</h2>
+      <p class="section-sub">Plan ahead and guarantee your meal. We'll have it ready when you arrive.</p>
+      <div class="res-img-strip">
+        <div class="res-img-strip-item">
+          <img src="images/RESERVATION_PHOTO_1.jpg" alt="Food photo 1"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-ph" style="background:#1e3060;color:rgba(255,255,255,0.3);"><span>📷</span>RESERVATION_PHOTO_1.jpg</div>
+        </div>
+        <div class="res-img-strip-item">
+          <img src="images/RESERVATION_PHOTO_2.jpg" alt="Food photo 2"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-ph" style="background:#1e3060;color:rgba(255,255,255,0.3);"><span>📷</span>RESERVATION_PHOTO_2.jpg</div>
+        </div>
+      </div>
+      <div class="res-features">
+        <div class="res-feature"><div class="res-icon">📅</div><div><h4>Flexible Scheduling</h4><p>Book for any day of the week. Saturday bookings must be made by Friday.</p></div></div>
+        <div class="res-feature"><div class="res-icon">✅</div><div><h4>Instant Confirmation</h4><p>We'll confirm your reservation via phone or WhatsApp within minutes.</p></div></div>
+        <div class="res-feature"><div class="res-icon">🍲</div><div><h4>Pre-select Your Meal</h4><p>Choose your dish in advance so it's freshly prepared on arrival.</p></div></div>
+      </div>
+    </div>
+    <div class="res-form">
+      <h3>📋 Reservation Details</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="res-name" placeholder="Your name"/></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="res-phone" placeholder="08XXXXXXXXX"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date *</label><input type="date" id="res-date"/></div>
+        <div class="form-group"><label>Number of People</label><input type="number" id="res-people" value="1" min="1" max="50"/></div>
+      </div>
+      <div class="form-group"><label>Preferred Meal (optional)</label><input type="text" id="res-meal" placeholder="e.g. Jollof Rice, Egusi Soup..."/></div>
+      <div class="form-group"><label>Additional Notes</label><textarea id="res-notes" placeholder="Any special requests or dietary needs?"></textarea></div>
+      <button class="form-submit" onclick="submitReservation()">📅 Book My Reservation</button>
+      <div class="success-msg" id="res-success">✅ Reservation received! We'll confirm via phone or WhatsApp shortly.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-title">We'd Love to Hear From You</h2>
+  <p class="section-sub">Have a question, special request, or just want to say hello? Reach out to us directly.</p>
+  <div class="contact-hero-img">
+    <img src="images/CONTACT_BANNER_PHOTO.jpg" alt="God's Creative Kitchen"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="img-ph"><span>📷</span>CONTACT_BANNER_PHOTO.jpg</div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-cards">
+      <a href="tel:08065084101" class="contact-card"><div class="contact-icon">📞</div><div><h4>Phone</h4><p>08065084101</p></div></a>
+      <a href="https://wa.me/2348063019942" class="contact-card" target="_blank"><div class="contact-icon">💬</div><div><h4>WhatsApp</h4><p>08063019942</p></div></a>
+      <a href="https://instagram.com/Gods_creative_kitchen" class="contact-card" target="_blank"><div class="contact-icon">📸</div><div><h4>Instagram</h4><p>@Gods_creative_kitchen</p></div></a>
+      <a href="https://facebook.com" class="contact-card" target="_blank"><div class="contact-icon">📘</div><div><h4>Facebook</h4><p>Nwauche Emeka</p></div></a>
+      <a href="mailto:nwauchechukwuemeka@gmail.com" class="contact-card"><div class="contact-icon">✉️</div><div><h4>Email</h4><p>nwauchechukwuemeka@gmail.com</p></div></a>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send Us a Message</h3>
+      <div class="form-group"><label>Your Name</label><input type="text" id="contact-name" placeholder="Your full name"/></div>
+      <div class="form-group"><label>Phone / Email</label><input type="text" id="contact-email" placeholder="How should we reach you?"/></div>
+      <div class="form-group"><label>Message</label><textarea id="contact-msg" placeholder="Your message here..." style="min-height:140px"></textarea></div>
+      <button class="form-submit" onclick="submitContact()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">God's Creative Kitchen</div>
+  <p>Homemade. Delicious. Made with Love. 🍲</p>
+  <div class="footer-links">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a>
+    <a href="#order">Order</a><a href="#reservation">Reservation</a><a href="#contact">Contact</a>
+  </div>
+  <hr/>
+  <small>© 2025 God's Creative Kitchen · All rights reserved · Orders close 8:00 PM daily</small>
+</footer>
+
+<div class="time-banner">🕗 Orders close at <strong>8:00 PM</strong> daily · Saturday orders must be placed by Friday</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  function showDay(day, btn) {
+    document.querySelectorAll('.menu-grid').forEach(g => { g.classList.remove('active'); g.style.display = 'none'; });
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    const el = document.getElementById(day);
+    el.style.display = 'grid'; el.classList.add('active'); btn.classList.add('active');
+  }
+  function prefillOrder(dish) {
+    document.getElementById('order-dish').value = dish;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    showToast('✅ ' + dish + ' added — complete your order below!');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  function submitOrder() {
+    const name = document.getElementById('order-name').value.trim();
+    const phone = document.getElementById('order-phone').value.trim();
+    const dish = document.getElementById('order-dish').value;
+    if (!name || !phone || !dish) { showToast('⚠️ Please fill in your name, phone and dish.'); return; }
+    const qty = document.getElementById('order-qty').value || 1;
+    const address = document.getElementById('order-address').value || 'Not provided';
+    const notes = document.getElementById('order-notes').value || 'None';
+    const msg = `Hello! I'd like to place an order:\n\nName: ${name}\nPhone: ${phone}\nDish: ${dish}\nQuantity: ${qty}\nDelivery Address: ${address}\nNotes: ${notes}`;
+    window.open('https://wa.me/2348063019942?text=' + encodeURIComponent(msg), '_blank');
+    showToast('🎉 Redirecting to WhatsApp to confirm your order!');
+  }
+  function submitReservation() {
+    const name = document.getElementById('res-name').value.trim();
+    const phone = document.getElementById('res-phone').value.trim();
+    const date = document.getElementById('res-date').value;
+    if (!name || !phone || !date) { showToast('⚠️ Please fill in your name, phone and date.'); return; }
+    const people = document.getElementById('res-people').value || 1;
+    const meal = document.getElementById('res-meal').value || 'Not specified';
+    const notes = document.getElementById('res-notes').value || 'None';
+    const msg = `Hello! I'd like to make a reservation:\n\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nPeople: ${people}\nMeal: ${meal}\nNotes: ${notes}`;
+    window.open('https://wa.me/2348063019942?text=' + encodeURIComponent(msg), '_blank');
+    document.getElementById('res-success').style.display = 'block';
+    showToast('📅 Reservation sent via WhatsApp!');
+  }
+  function submitContact() {
+    const name = document.getElementById('contact-name').value.trim();
+    const contact = document.getElementById('contact-email').value.trim();
+    const msg = document.getElementById('contact-msg').value.trim();
+    if (!name || !msg) { showToast('⚠️ Please enter your name and message.'); return; }
+    const text = `Hello! My name is ${name}.\nContact: ${contact}\n\n${msg}`;
+    window.open('https://wa.me/2348063019942?text=' + encodeURIComponent(text), '_blank');
+    showToast('✉️ Message sent! We\'ll get back to you shortly.');
+  }
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('order-date').min = today;
+  document.getElementById('res-date').min = today;
+  document.getElementById('saturday').style.display = 'none';
+</script>
+</body>
+</html>
